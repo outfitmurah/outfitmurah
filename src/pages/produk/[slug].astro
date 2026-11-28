@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import products from "../../data/products.json";
+import imageManifest from "../../data/image-manifest.json";
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product }
+  }));
+}
+
+const { product } = Astro.props;
+const imageUrl = imageManifest[product.image] ?? "";
+---
+<BaseLayout
+  title={`${product.name} — Outfit Murah`}
+  description={product.description ?? `Informasi ${product.name}.`}
+>
+  <main class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="/">outfitmurah</a>
+      <a class="text-link" href="/">← Kembali ke katalog</a>
+    </header>
+
+    <article class="detail-layout">
+      <div class="detail-image">
+        {imageUrl ? (
+          <img src={imageUrl} alt={product.name} width="900" height="900" />
+        ) : (
+          <div class="image-placeholder">Gambar produk</div>
+        )}
+      </div>
+      <div class="detail-copy">
+        <p class="eyebrow">{product.category ?? "PRODUK PILIHAN"}</p>
+        <h1>{product.name}</h1>
+        {product.price ? <p class="detail-price">{product.price}</p> : null}
+        {product.description ? <p>{product.description}</p> : null}
+        {product.affiliateUrl ? (
+          <a class="primary-link" href={product.affiliateUrl} target="_blank" rel="nofollow sponsored noopener">
+            Lihat penawaran
+          </a>
+        ) : (
+          <p class="muted">Tautan penawaran belum ditambahkan.</p>
+        )}
+      </div>
+    </article>
+  </main>
+</BaseLayout>
