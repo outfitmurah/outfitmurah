@@ -1,0 +1,16 @@
+{
+  "name": "outfitmurah-affiliate",
+  "type": "module",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/sync-images-to-r2.mjs && astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.0.0",
+    "astro": "^5.0.0"
+  }
+}
